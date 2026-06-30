@@ -1,0 +1,32 @@
+# Build
+build*/
+CMakeCache.txt
+compile_commands.json
+.cache/
+.ccache/
+
+# IDE
+.idea/
+.vscode/
+!.vscode/c_cpp_properties.json
+!.vscode/settings.json
+
+# OS
+.DS_Store
+
+# CMake
+cmake-build-*
+CMakeUserPresets.json
+Makefile.local
+
+# Testing
+Testing/
+__pycache__/
+.pytest_cache/
+
+# Python
+*.pyc
+
+# Environment
+.env
+.env.local

@@ -1,0 +1,16 @@
+worker-threads: 4
+worker-fs-threads: 2
+logger-level: info
+
+is-testing: false
+
+server-port: 8080
+
+# PostgreSQL connection string
+# Format: postgresql://[user[:password]@][host][:port][/dbname]
+# Examples:
+#   postgresql://localhost/pastebin
+#   postgresql://user:password@localhost:5432/pastebin
+# Use environment variable for passwords:
+#   export DB_CONNECTION="postgresql://user:password@localhost:5432/pastebin"
+pg-connection: postgresql://localhost:5432/pastebin

@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: pastebin-postgres
+    environment:
+      POSTGRES_DB: userver_pastebin_service_db_1
+      POSTGRES_USER: pastebin_user
+      POSTGRES_PASSWORD: pastebin_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgresql/schemas/db_1.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pastebin_user -d userver_pastebin_service_db_1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pastebin-app
+    environment:
+      DB_CONNECTION: postgresql://pastebin_user:pastebin_password@postgres:5432/userver_pastebin_service_db_1
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./www-data:/var/www:ro
+
+volumes:
+  postgres_data:
+
+# Usage:
+# docker-compose up -d          # Start services
+# docker-compose logs -f app    # View logs
+# curl http://localhost:8080/ping
+# docker-compose down           # Stop services
