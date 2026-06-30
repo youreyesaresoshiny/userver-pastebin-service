@@ -53,11 +53,7 @@ curl 'http://localhost:8080/latest'
 
 ## Configuration
 
-Edit `configs/config_vars.yaml` or use environment variable:
-
-```bash
-export DB_CONNECTION="postgresql://user:password@localhost:5432/pastebin"
-```
+Edit `configs/config_vars.yaml` 
 
 ## Development
 
@@ -67,6 +63,4 @@ make format          # Format code
 make start-debug     # Start service
 ```
 
-## License
 
-Apache 2.0
